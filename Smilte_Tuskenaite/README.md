@@ -26,7 +26,8 @@ python scripts/run_all.py
 
 Each script can also be run on its own, for example `python scripts/analyse_cff.py`. Paths are relative, so it works from any computer.
 
-To see the website, open `site/index.html` in a browser.
+To see the results website, type `site/index.html` in the terminal to open it on a browser.
+
 To add or change an animal photo: save it as `site/images/<species_id>.jpg`, add its credit to `site/images/CREDITS.md`, then run `python scripts/shrink_images.py`. This resizes every photo in place, so copy the `site/images` folder somewhere safe first. It is not part of `run_all.py` because it only needs to run when photos change.
 
 ## Results
@@ -46,7 +47,7 @@ In bright light, heavier animals tend to have a lower CFF. In low light there is
 Limits: the groups are small, species are related by evolution so they are not independent points, and metabolic rate (which the paper also uses) is not included here. This suggests a pattern. It does not prove one.
 
 ## Use of AI assistance
-I used Claude, an AI assistant, to help find the source paper, to draft the scripts and to explain the Git steps. Website and data visualization was also built with Claude's help.
+I used Claude, an AI assistant, to help find the source paper, to draft the scripts and to explain the Git steps. Website and data visualization was built with Claude's and Youtube's help.
 
 ## Photo credits
 All animal photos and the meadow photo are from Pexels (https://www.pexels.com) and are used under the Pexels licence. The photographer and link for every photo are listed in [site/images/CREDITS.md](site/images/CREDITS.md). Some photos are illustrative and may show a related species, not the exact one named.
@@ -63,7 +64,7 @@ humans resolve about 60). The numbers are in `data/vision_parameters.csv`.
 The script `scripts/make_vision_images.py` turns the meadow photo
 (`site/vision/scene.jpg`) into one picture per animal. It assumes the photo
 covers 10 degrees of the view. Ultraviolet (chicken, pigeon) cannot be
-shown on a screen. The gecko's acuity is a stand-in value from a wall lizard.
+shown on a screen. The gecko's acuity is a stand-in value from a wall lizard, and the seal's is from a harbour seal.
 
 Dog and cat acuity are approximate: the dog value is the middle of a published range, and the cat value is about one seventh of human acuity.
 
