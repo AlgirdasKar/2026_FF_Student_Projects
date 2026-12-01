@@ -88,4 +88,4 @@ The meadow photo is from Pexels; see `site/images/CREDITS.md` for the photograph
 - Jacobs GH, Yolton RL (1969). Dichromacy in the ground squirrel. Nature 223:414-415.
 - Jacobs GH, Calderone JB, Sakai T, Lewis GP, Fisher SK (2002). An animal model for studying cone function in retinal detachment. Documenta Ophthalmologica 104(1):119-132.
 - Rounsley KJ, McFadden SA (2005). Limits of visual acuity in the frontal field of the rock pigeon (Columba livia). Perception 34(8). doi:10.1068/p5205
-- Caves EM, Brandley NC, Johnsen S (2018). Visual acuity and the evolution of signals. Trends in Ecology and Evolution.
+- Caves EM, Brandley NC, Johnsen S (2018). Visual acuity and the evolution of signals. Trends in Ecology & Evolution 33(5):358-372.
