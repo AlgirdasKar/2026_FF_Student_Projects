@@ -145,8 +145,15 @@ Ferdinand_Frey/
 ├── requirements.txt
 ├── taeglich.py            daily run: all routes, 4 travel dates, then the analysis
 ├── fortsetzen.py          continues an interrupted daily run
-├── skripte/               one script per seller (db.py, oebb.py, ...), shared code, analysis, website
+├── skripte/               one script per seller (db.py, oebb.py, ...), shared code, analysis, figures
 ├── listen/                route lists
 ├── daten/                 raw data and results
 └── grafiken/              figures
 ```
+
+This folder only holds what is needed to collect the data and reproduce the results. The code that builds and
+uploads the website [sametrain.eu](https://sametrain.eu) (page generator, favicon, privacy pages, feedback form,
+search-engine pings, backups) stays in my own repository, which is not public. The same goes for the script that
+sets how often each route is queried from the website's page views: here, `listen/takt.csv` is a fixed list.
+The regularly updated dataset is public on [GitHub](https://github.com/UrzasMine/same-train-different-price)
+and [Zenodo](https://doi.org/10.5281/zenodo.23669337).
