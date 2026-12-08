@@ -3,6 +3,12 @@ Source once again: https://data.europa.eu/data/datasets/53698f4ca3a729239d2036df
 
 To use fewer years or tables, edit YEARS and TABLES below.
 FILES is the list of where each file is; you normally don't need to change it."""
+from pathlib import Path
+
+
+PROJECT_DIR = Path(__file__).resolve().parent.parent   # project folder, found from where config.py is
+RAW_DIR = PROJECT_DIR / "data" / "raw"
+PROCESSED_DIR = PROJECT_DIR / "data" / "processed"
 
 # --- Choose what you want -------------------------------------------------
 YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025]
