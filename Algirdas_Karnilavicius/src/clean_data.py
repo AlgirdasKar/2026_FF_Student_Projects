@@ -32,5 +32,20 @@ for year in YEARS:
 
 crashes = pd.concat(tables, ignore_index=True)   # stack all years into one table
 
+# --- Date and time ---
+# glue the text together into "2019-11-30 01:30", then turn it into a real date and time
+crashes["datetime"] = pd.to_datetime(
+    crashes["year"] + "-" + crashes["month"] + "-" + crashes["day"] + " " + crashes["time"], #write the year-month-day hour:minutes
+    format="%Y-%m-%d %H:%M",
+)
+
+#overwrite the text into numbers in the columns
+crashes["year"] = crashes["datetime"].dt.year          # 2019 
+crashes["month"] = crashes["datetime"].dt.month        # 1-12
+#add new columns for hours and weekdays
+crashes["hour"] = crashes["datetime"].dt.hour          # 0-23
+crashes["weekday"] = crashes["datetime"].dt.dayofweek  # 0 = Monday ... 6 = Sunday
+
 print(crashes.shape)
-print(crashes.head())
+
+print(crashes[["crash_id", "datetime", "year", "month", "hour", "weekday"]].head())
