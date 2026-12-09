@@ -7,6 +7,7 @@ from pathlib import Path
 
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent   # project folder, found from where config.py is
+RESULTS_DIR = PROJECT_DIR / "results" # path to save numbers
 FIGURES_DIR = PROJECT_DIR / "results" / "figures" # path to save figures
 RAW_DIR = PROJECT_DIR / "data" / "raw" # path to save raw data
 PROCESSED_DIR = PROJECT_DIR / "data" / "processed" # path to save clean data
