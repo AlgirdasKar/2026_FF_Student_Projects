@@ -2,7 +2,7 @@
 import pandas as pd
 from config import YEARS, RAW_DIR
 import numpy as np
-
+from config import YEARS, RAW_DIR, PROCESSED_DIR
 # setup dictionary for renaming the french data to english later, to work with it easier
 
 ENGLISH_NAMES = {
@@ -78,8 +78,14 @@ for column in ["lighting", "weather", "surface"]:
     print(column, "not filled in (-1):", missing)
     crashes[column] = crashes[column].replace(-1, np.nan)   # -1 -> empty (NaN)
 
+# --- Save the clean table ---
+KEEP = ["crash_id", "datetime", "year", "month", "weekday", "hour",
+        "department", "in_town", "lighting", "weather", "surface", "fatal"]
+crashes = crashes[KEEP]                                  # keep only the columns we need
+
+PROCESSED_DIR.mkdir(parents=True, exist_ok=True)         # create data/processed if missing
+crashes.to_csv(PROCESSED_DIR / "crashes.csv", index=False)
+
 print(crashes.shape)
-
-print(crashes[["crash_id", "datetime", "year", "month", "hour", "weekday"]].head())
-
-print(crashes[["lighting", "weather", "surface"]].isna().sum())
+print(crashes.head())
+print("Saved to", PROCESSED_DIR / "crashes.csv")
