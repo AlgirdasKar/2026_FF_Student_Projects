@@ -13,16 +13,13 @@ def chi2_vs_flat(counts):
     return chi2, ndf, p_value
 
 
-
 def gaussian(x, height, centre, width):
     """Gaussian bell curve."""
     return height * np.exp(-(x - centre) ** 2 / (2 * width ** 2))
 
-
 def parabola(x, height, centre, curvature):
     """Upside-down parabola with its top at x = centre."""
     return height - curvature * (x - centre) ** 2
-
 
 def fit(function, x, y, y_errors, start):
     """Least-squares fit. Returns best parameters, their errors, chi2 and ndf."""
@@ -32,3 +29,7 @@ def fit(function, x, y, y_errors, start):
     chi2 = np.sum(((y - function(x, *params)) / y_errors) ** 2)
     ndf = len(x) - len(params)
     return params, errors, chi2, ndf
+
+def yearly_cycle(month, mean, amplitude, peak):
+    """Cosine with a 12-month period: highest at month = peak."""
+    return mean + amplitude * np.cos(2 * np.pi * (month - peak) / 12)

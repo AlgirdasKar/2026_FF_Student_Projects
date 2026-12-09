@@ -16,3 +16,34 @@ def bar_with_errors(counts, xlabel, title, filename, labels=None):
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     plt.savefig(FIGURES_DIR / filename, dpi=150)
     plt.close()
+
+
+
+def histogram_with_fit(counts, edges, function, params, xlabel, title, filename):
+    """Histogram with ±√n error bars and the fitted curve on top, saved into results/figures."""
+    centres = (edges[:-1] + edges[1:]) / 2
+    plt.errorbar(centres, counts, yerr=np.sqrt(counts), fmt="o", capsize=2, label="data")
+    x = np.linspace(edges[0], edges[-1], 300)
+    plt.plot(x, function(x, *params), label="Gaussian fit")
+    plt.xlabel(xlabel)
+    plt.ylabel("Number of days")
+    plt.title(title)
+    plt.legend()
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    plt.savefig(FIGURES_DIR / filename, dpi=150)
+    plt.close()
+
+def points_with_fit(x, y, y_errors, function, params, xlabel, ylabel, title, filename, labels=None):
+    """Data points with error bars and the fitted curve on top, saved into results/figures."""
+    plt.errorbar(x, y, yerr=y_errors, fmt="o", capsize=2, label="data")
+    smooth_x = np.linspace(min(x), max(x), 300)
+    plt.plot(smooth_x, function(smooth_x, *params), label="fit")
+    if labels is not None:
+        plt.xticks(x, labels)
+    plt.xlabel(xlabel)
+    plt.ylabel(ylabel)
+    plt.title(title)
+    plt.legend()
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    plt.savefig(FIGURES_DIR / filename, dpi=150)
+    plt.close()

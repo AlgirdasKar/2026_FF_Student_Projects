@@ -1,9 +1,11 @@
 """When do crashes happen? Hour, weekday and season patterns."""
 import pandas as pd
 from config import PROCESSED_DIR
-from plots import bar_with_errors
+from plots import bar_with_errors, histogram_with_fit
 import numpy as np
 from stats import chi2_vs_flat, gaussian, parabola, fit
+from plots import bar_with_errors, histogram_with_fit, points_with_fit
+from stats import chi2_vs_flat, gaussian, parabola, fit, yearly_cycle
 
 crashes = pd.read_csv(PROCESSED_DIR / "crashes.csv")
 
@@ -43,3 +45,44 @@ for name, is_group in [("Weekdays", crashes["weekday"] <= 4), ("Weekends", crash
     peak = np.mean(peaks)
     spread = (max(peaks) - min(peaks)) / 2
     print(f"{name}: peak at {peak:.2f} ± {spread:.2f} h  (= {int(peak)}:{round(peak % 1 * 60):02d} ± {round(spread * 60)} min)")
+
+# --- How random are crashes from day to day? ---
+# Pure chance (Poisson) predicts a Gaussian with width = sqrt(mean)
+# 2020 is left out: lockdown days would distort the spread
+crashes["date"] = pd.to_datetime(crashes["datetime"]).dt.date
+normal_years = crashes[crashes["year"] != 2020]
+similar_days = normal_years[normal_years["weekday"].isin([1, 2, 3]) & (normal_years["month"] == 10)]
+
+for name, group, filename in [("All days", normal_years, "crashes_per_day.png"),
+                              ("Tue-Thu in October", similar_days, "crashes_per_day_october.png")]:
+    daily = group.groupby("date").size()                   # number of crashes on each date
+    edges = np.arange(daily.min(), daily.max() + 10, 10)   # bins 10 crashes wide
+    counts, edges = np.histogram(daily, bins=edges)
+    centres = (edges[:-1] + edges[1:]) / 2
+    used = counts > 0                                      # empty bins have no error bar
+    params, errors, chi2, ndf = fit(gaussian, centres[used], counts[used], np.sqrt(counts[used]),
+                                    start=[counts.max(), daily.mean(), daily.std()])
+    width = abs(params[2])
+    print(f"{name}: {len(daily)} days, centre {params[1]:.1f} ± {errors[1]:.1f}, "
+          f"width {width:.1f} ± {errors[2]:.1f}, chance alone: {np.sqrt(params[1]):.1f}, "
+          f"chi2/ndf = {chi2:.0f}/{ndf}")
+    histogram_with_fit(counts, edges, gaussian, params, "Crashes per day",
+                       f"{name}: spread {width / np.sqrt(params[1]):.1f}x wider than chance", filename)
+
+# --- Season: crashes per day in each month, cosine fit (2020 left out) ---
+crashes_per_month = normal_years.groupby("month").size()
+days_per_month = normal_years.groupby("month")["date"].nunique()
+per_day = crashes_per_month / days_per_month                    # average crashes per day
+per_day_errors = np.sqrt(crashes_per_month) / days_per_month    # √n error, scaled the same way
+
+x = per_day.index.values - 0.5        # month 1 = January, its middle is 0.5 on the year scale
+params, errors, chi2, ndf = fit(yearly_cycle, x, per_day.values, per_day_errors.values,
+                                start=[per_day.mean(), 10, 6])
+peak_day = params[2] / 12 * 365.25                     # months after 1 January -> days
+peak_date = pd.Timestamp("2001-01-01") + pd.Timedelta(days=peak_day)
+print(f"Season: {params[0]:.1f} ± {errors[0]:.1f} crashes/day, swing ± {params[1]:.1f} ± {errors[1]:.1f}, "
+      f"peak around {peak_date:%d %B} ± {errors[2] / 12 * 365.25:.0f} days, chi2/ndf = {chi2:.0f}/{ndf}")
+points_with_fit(x, per_day.values, per_day_errors.values, yearly_cycle, params,
+                "Month", "Crashes per day (2019-2025 without 2020)",
+                "Fewer crashes in winter, but August breaks the simple cycle", "season.png",
+                labels=["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])
