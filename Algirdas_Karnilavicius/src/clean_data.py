@@ -1,6 +1,7 @@
 """Clean the raw crash data into one tidy table."""
 import pandas as pd
 from config import YEARS, RAW_DIR
+import numpy as np
 
 # setup dictionary for renaming the french data to english later, to work with it easier
 
@@ -70,9 +71,15 @@ for year in YEARS:
 fatal_ids = pd.concat(fatal_ids)
 crashes["fatal"] = crashes["crash_id"].isin(fatal_ids)
 
+# --- Missing values ---
+for column in ["lighting", "weather", "surface"]:
+    crashes[column] = pd.to_numeric(crashes[column])        # text " -1" -> number -1
+    missing = (crashes[column] == -1).sum()                 # how many are -1
+    print(column, "not filled in (-1):", missing)
+    crashes[column] = crashes[column].replace(-1, np.nan)   # -1 -> empty (NaN)
+
 print(crashes.shape)
 
 print(crashes[["crash_id", "datetime", "year", "month", "hour", "weekday"]].head())
 
-print(crashes["fatal"].value_counts())
-print(crashes.groupby("year")["fatal"].sum())
+print(crashes[["lighting", "weather", "surface"]].isna().sum())
