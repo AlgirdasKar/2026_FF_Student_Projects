@@ -1,6 +1,5 @@
 """Clean the raw crash data into one tidy table."""
 import pandas as pd
-from config import YEARS, RAW_DIR
 import numpy as np
 from config import YEARS, RAW_DIR, PROCESSED_DIR
 # setup dictionary for renaming the french data to english later, to work with it easier

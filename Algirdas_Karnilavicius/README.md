@@ -31,5 +31,6 @@ Earlier years are left out because the file format and several codes changed in 
 1. `pip install -r requirements.txt` installs the required libraries.
 2. `python src/download.py` downloads the data into data/raw.
 3. `python src/clean_data.py` cleans the data into data/processed/crashes.csv (382,721 crashes, one row per crash).
+4. `python src/timing.py` makes the hour and weekday figures in results/figures and prints the fitted numbers.
 
 ## Results
