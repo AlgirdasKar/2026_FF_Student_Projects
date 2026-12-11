@@ -34,10 +34,11 @@ Earlier years are left out because the file format and several codes changed in 
 4. `python src/timing.py` makes the hour, weekday, crashes-per-day and season figures (crashes_per_hour.png, crashes_per_weekday.png, crashes_per_day.png, crashes_per_day_october.png, season.png) in results/figures and writes every fitted number to results/numbers.txt.
 5. `python src/deadliness.py` makes fatal_share_lighting.png and fatal_share_surface.png and writes results/deadliness.txt.
 6. `python src/trend.py` makes crashes_per_year.png and writes results/trend.txt.
+7. `pytest tests` checks that the maths functions in src/stats.py give known answers.
 
 ## Results
 
-All numbers come from results/numbers.txt, results/deadliness.txt and results/trend.txt (± is one standard error). 2020 is left out of the per-day, season and trend fits because of the COVID lockdowns.
+Most numbers come from results/numbers.txt, results/deadliness.txt and results/trend.txt (± is one standard error). 2020 is left out of the per-day, season and trend fits because of the COVID lockdowns.
 
 ### When are crashes most likely?
 - The busiest hour is 17:00–17:59 (32,825 crashes). Against "every hour equal", χ² = 108,553/23, so the pattern is not chance.
@@ -64,4 +65,5 @@ All numbers come from results/numbers.txt, results/deadliness.txt and results/tr
 ![Crashes per year](results/figures/crashes_per_year.png)
 
 ### Limitation
-The data contains only crashes, not how many cars were on the road, so a busy time can't be told apart from a dangerous one. The fatal shares avoid this problem, because they don't depend on traffic.
+The data contains only crashes, not how many cars were on the road, so a busy time can't be told apart from a dangerous one. The fatal shares avoid this problem, because they don't depend on the amount of traffic.
+
