@@ -39,3 +39,7 @@ def share_with_error(hits, total):
     share = hits / total
     error = np.sqrt(share * (1 - share) / total)
     return share, error
+
+def straight_line(x, value_2019, slope):
+    """Straight line through the 2019 value, changing by slope each year."""
+    return value_2019 + slope * (x - 2019)
