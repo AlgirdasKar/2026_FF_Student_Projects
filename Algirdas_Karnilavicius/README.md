@@ -28,6 +28,8 @@ Earlier years are left out because the file format and several codes changed in 
 
 ## How to run
 
+Run everything at once with `python run_all.py`, or step by step:
+
 1. `pip install -r requirements.txt` installs the required libraries.
 2. `python src/download.py` downloads the data into data/raw.
 3. `python src/clean_data.py` cleans the data into data/processed/crashes.csv (382,721 crashes, one row per crash).
