@@ -47,22 +47,28 @@ Most numbers come from results/numbers.txt, results/deadliness.txt and results/t
 - A typical day has 153 crashes with a spread of 30, while chance alone would give 12. Even similar days (Tuesday–Thursday in October) spread by 26 against 13, so the calendar, not chance, drives most day-to-day differences.
 - Over the year there are 152 crashes a day on average, swinging by ± 15. The fitted cosine is lowest in winter and peaks around 7 August, but the data does not follow it: January has the fewest crashes (130 a day), June the most (181), and August drops to 141, 30 error bars below the fit, possibly because commuting stops during the summer holidays. The cosine does not fit (χ² = 1,643/9).
 
-![Crashes per hour](results/figures/crashes_per_hour.png)
-![Crashes per weekday](results/figures/crashes_per_weekday.png)
-![Crashes per day](results/figures/crashes_per_day.png)
-![Season](results/figures/season.png)
+<p>
+  <img src="results/figures/crashes_per_hour.png" alt="Crashes per hour" width="49%">
+  <img src="results/figures/crashes_per_weekday.png" alt="Crashes per weekday" width="49%">
+  <img src="results/figures/crashes_per_day.png" alt="Crashes per day" width="49%">
+  <img src="results/figures/season.png" alt="Season" width="49%">
+</p>
 
 ### When are crashes most deadly?
 - On unlit roads at night 12.98 ± 0.16 % of crashes kill someone, against 4.96 ± 0.04 % in daylight and 3.59 ± 0.08 % on lit roads at night. Unlit roads are mostly fast rural roads, so darkness and speed cannot be separated with this data.
 - On snow or ice 7.99 ± 0.61 % of crashes are fatal, against 5.69 ± 0.04 % on dry roads. Wet roads (5.87 ± 0.09 %) are not clearly different from dry ones.
 
-![Fatal share by lighting](results/figures/fatal_share_lighting.png)
-![Fatal share by road surface](results/figures/fatal_share_surface.png)
+<p>
+  <img src="results/figures/fatal_share_lighting.png" alt="Fatal share by lighting" width="49%">
+  <img src="results/figures/fatal_share_surface.png" alt="Fatal share by road surface" width="49%">
+</p>
 
 ### Are roads getting safer?
 - Without 2020, crashes fall by 670 ± 172 a year (about 1.2 % a year), but a straight line fits poorly (χ² = 49/4): 2025 is back above the line (pull +4.5). 2020 lies 44 error bars below it.
 
-![Crashes per year](results/figures/crashes_per_year.png)
+<p>
+  <img src="results/figures/crashes_per_year.png" alt="Crashes per year" width="60%">
+</p>
 
 ### Limitation
 The data contains only crashes, not how many cars were on the road, so a busy time can't be told apart from a dangerous one. The fatal shares avoid this problem, because they don't depend on the amount of traffic.
