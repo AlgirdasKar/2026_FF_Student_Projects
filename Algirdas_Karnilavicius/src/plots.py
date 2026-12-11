@@ -47,3 +47,12 @@ def points_with_fit(x, y, y_errors, function, params, xlabel, ylabel, title, fil
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     plt.savefig(FIGURES_DIR / filename, dpi=150)
     plt.close()
+
+def bars(names, values, errors, ylabel, title, filename):
+    """Bar chart with given error bars (not √n), saved into results/figures."""
+    plt.bar(names, values, yerr=errors, capsize=4)
+    plt.ylabel(ylabel)
+    plt.title(title)
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    plt.savefig(FIGURES_DIR / filename, dpi=150)
+    plt.close()
