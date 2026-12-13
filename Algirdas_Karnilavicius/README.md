@@ -28,12 +28,13 @@ Earlier years are left out because the file format and several codes changed in 
 
 ## How to run
 
+Tested with Python 3.12. Create the environment with `py -3.12 -m venv .venv` and activate it with `.venv\Scripts\activate`.
 Run everything at once with `python run_all.py`, or step by step:
 
 1. `pip install -r requirements.txt` installs the required libraries.
 2. `python src/download.py` downloads the data into data/raw.
 3. `python src/clean_data.py` cleans the data into data/processed/crashes.csv (382,721 crashes, one row per crash).
-4. `python src/timing.py` makes the hour, weekday, crashes-per-day and season figures (crashes_per_hour.png, crashes_per_weekday.png, crashes_per_day.png, crashes_per_day_october.png, season.png) in results/figures and writes every fitted number to results/numbers.txt.
+4. `python src/timing.py` makes the hour, weekday, crashes-per-day, season and minute figures (crashes_per_hour.png, crashes_per_weekday.png, crashes_per_day.png with 2023 day by day and a chance-alone band, season.png, crashes_per_minute.png) in results/figures and writes every fitted number to results/numbers.txt.
 5. `python src/deadliness.py` makes fatal_share_lighting.png and fatal_share_surface.png and writes results/deadliness.txt.
 6. `python src/trend.py` makes crashes_per_year.png and writes results/trend.txt.
 7. `pytest tests` checks that the maths functions in src/stats.py give known answers.
@@ -48,16 +49,23 @@ Most numbers come from results/numbers.txt, results/deadliness.txt and results/t
 - Friday has the most crashes (63,051) and Sunday the fewest (46,189); χ² = 2,840/6.
 - A typical day has 153 crashes with a spread of 30, while chance alone would give 12. Even similar days (Tuesday–Thursday in October) spread by 26 against 13, so the calendar, not chance, drives most day-to-day differences.
 - Over the year there are 152 crashes a day on average, swinging by ± 15. The fitted cosine is lowest in winter and peaks around 7 August, but the data does not follow it: January has the fewest crashes (130 a day), June the most (181), and August drops to 141, 30 error bars below the fit, possibly because commuting stops during the summer holidays. The cosine does not fit (χ² = 1,643/9).
+- Police often round the crash time: 27 % of crashes are written at :00 or :30, where exact times would give 3 %. That is why the analysis uses whole hours.
 
 <p>
   <img src="results/figures/crashes_per_hour.png" alt="Crashes per hour" width="49%">
   <img src="results/figures/crashes_per_weekday.png" alt="Crashes per weekday" width="49%">
-  <img src="results/figures/crashes_per_day.png" alt="Crashes per day" width="49%">
+</p>
+<p>
+  <img src="results/figures/crashes_per_day.png" alt="Crashes per day, 2023" width="100%">
+</p>
+<p>
   <img src="results/figures/season.png" alt="Season" width="49%">
+  <img src="results/figures/crashes_per_minute.png" alt="Crashes per minute" width="49%">
 </p>
 
 ### When are crashes most deadly?
 - On unlit roads at night 12.98 ± 0.16 % of crashes kill someone, against 4.96 ± 0.04 % in daylight and 3.59 ± 0.08 % on lit roads at night. Unlit roads are mostly fast rural roads, so darkness and speed cannot be separated with this data.
+- Unlit-night crashes are mostly outside towns: 78 % of them, against 36 % in daylight and 9 % on lit roads at night. This is a likely reason they are deadlier.
 - On snow or ice 7.99 ± 0.61 % of crashes are fatal, against 5.69 ± 0.04 % on dry roads. Wet roads (5.87 ± 0.09 %) are not clearly different from dry ones.
 
 <p>
