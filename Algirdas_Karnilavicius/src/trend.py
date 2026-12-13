@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from config import PROCESSED_DIR, RESULTS_DIR
-from plots import points_with_fit
+from plots import trend_plot
 from stats import fit, straight_line
 
 crashes = pd.read_csv(PROCESSED_DIR / "crashes.csv")
@@ -30,8 +30,9 @@ for year, pull in zip(years, pulls):
     print(f"  {year}: pull {pull:+.1f}")
     results.append(f"Pull {year}: {pull:+.1f}")
 
-points_with_fit(years, counts, errors, straight_line, params, "Year", "Crashes per year",
-                "Crashes per year, line fitted without 2020", "crashes_per_year.png")
+# Crashes per year, line fitted without 2020
+trend_plot(years, counts, errors, straight_line, params, use, params[1], perr[1] * scale,
+           "crashes_per_year.png", f"France 2019-2025, all {counts.sum():,} crashes, counted per year")
 
 # --- Save every result line to a text file ---
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
