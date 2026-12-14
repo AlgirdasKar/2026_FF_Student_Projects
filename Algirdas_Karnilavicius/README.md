@@ -86,3 +86,5 @@ Most numbers come from results/numbers.txt, results/deadliness.txt and results/t
 ### Limitation
 The data contains only crashes, not how many cars were on the road, so a busy time can't be told apart from a dangerous one. The fatal shares avoid this problem, because they don't depend on the amount of traffic.
 
+## Video
+[video.mp4](video.mp4) shows the results being rebuilt: results and data/processed are deleted (the downloaded data in data/raw is kept, so nothing is downloaded again which would take a longer time), `python run_all.py` is run, and the figures and report.pdf appear again.
