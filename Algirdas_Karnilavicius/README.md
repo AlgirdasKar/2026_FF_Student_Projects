@@ -37,9 +37,12 @@ Run everything at once with `python run_all.py`, or step by step:
 4. `python src/timing.py` makes the hour, weekday, crashes-per-day, season and minute figures (crashes_per_hour.png, crashes_per_weekday.png, crashes_per_day.png with 2023 day by day and a chance-alone band, season.png, crashes_per_minute.png) in results/figures and writes every fitted number to results/numbers.txt.
 5. `python src/deadliness.py` makes fatal_share_lighting.png and fatal_share_surface.png and writes results/deadliness.txt.
 6. `python src/trend.py` makes crashes_per_year.png and writes results/trend.txt.
-7. `pytest tests` checks that the maths functions in src/stats.py give known answers.
+7. `python src/report.py` writes results/report.pdf, the one-page report, with every number read from the results files.
+8. `pytest tests` checks that the maths functions in src/stats.py give known answers.
 
 ## Results
+
+One-page report: [results/report.pdf](results/report.pdf)
 
 Most numbers come from results/numbers.txt, results/deadliness.txt and results/trend.txt (± is one standard error). 2020 is left out of the per-day, season and trend fits because of the COVID lockdowns.
 
